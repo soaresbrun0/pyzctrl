@@ -25,7 +25,7 @@ class ZControlDeviceConnection(Protocol):
         def __init__(self, url: str, reason: Optional[str] = None) -> None:
             message = f"Failed to connect to {url}"
             if reason is not None:
-                message += f"; {message}"
+                message += f"; {reason}"
             super().__init__(message)
 
     class ConnectionTimeoutError(ConnectionError):
