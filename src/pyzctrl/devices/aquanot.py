@@ -40,6 +40,9 @@ class AquanotFit508(ZControlBatteryDevice, ZControlFloatDevice, ZControlPumpDevi
                 is_bad = attrs.get_bool_from_bitmask(
                     self._Attribute.ALARMS, self._Alarm.BATTERY_BAD
                 ),
+                is_polarity_reversed = attrs.get_bool_from_bitmask(
+                    self._Attribute.ALARMS, self._Alarm.BATTERY_POLARITY
+                ),
             ),
         }
         self.is_primary_power_missing = attrs.get_bool_from_bitmask(
@@ -78,6 +81,18 @@ class AquanotFit508(ZControlBatteryDevice, ZControlFloatDevice, ZControlPumpDevi
                 runtime = attrs.get_float(self._Attribute.DC_PUMP_RUNTIME, 0.1),
                 is_running = attrs.get_bool(self._Attribute.DC_PUMP_IS_RUNNING),
                 airlock_detected = attrs.get_bool(self._Attribute.DC_PUMP_AIRLOCK_DETECTED),
+                has_low_current = attrs.get_bool_from_bitmask(
+                    self._Attribute.ALARMS, self._Alarm.PUMP_LOW_CURRENT
+                ),
+                has_cycled = attrs.get_bool_from_bitmask(
+                    self._Attribute.ALARMS, self._Alarm.PUMP_CYCLED
+                ),
+                has_locked_rotor_current = attrs.get_bool_from_bitmask(
+                    self._Attribute.ALARMS, self._Alarm.PUMP_LOCKED_ROTOR_CURRENT
+                ),
+                has_no_current = attrs.get_bool_from_bitmask(
+                    self._Attribute.ALARMS, self._Alarm.PUMP_NO_CURRENT
+                ),
             ),
         }
 

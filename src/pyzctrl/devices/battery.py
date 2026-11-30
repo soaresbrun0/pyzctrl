@@ -37,6 +37,9 @@ class ZControlBatteryDevice(ZControlDevice):
         is_bad: Optional[bool] = None
         """Whether or not the battery is bad."""
 
+        is_polarity_reversed: Optional[bool] = None
+        """Whether or not the battery polarity is reversed."""
+
     batteries: dict[Battery.Type: Battery] = None
     """The device's batteries by type."""
 
