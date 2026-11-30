@@ -4,6 +4,7 @@ import unittest
 
 from src.pyzctrl.devices.aquanot import AquanotFit508
 from src.pyzctrl.devices.battery import ZControlBatteryDevice
+from src.pyzctrl.devices.connection import ZControlDeviceConnection
 from src.pyzctrl.devices.float import ZControlFloatDevice
 from src.pyzctrl.devices.pump import ZControlPumpDevice
 from tests.utils import MockDeviceConnection, read_file
@@ -60,6 +61,30 @@ class AquanotFit508Tests(unittest.TestCase):
         self.assertEqual(dc_pump.is_running, False)
         self.assertEqual(dc_pump.runtime, 78.8)
         self.assertEqual(dc_pump.airlock_detected, False)
+
+    def test_malformed_status_raises_parse_error(self):
+        """Malformed status.xml must raise ParseError, not ExpatError."""
+        device = AquanotFit508(
+            MockDeviceConnection({"status.xml": "<response><deviceid>oops"})
+        )
+        with self.assertRaises(ZControlDeviceConnection.ParseError):
+            device.update()
+
+    def test_empty_status_raises_parse_error(self):
+        """An empty status.xml body must raise ParseError."""
+        device = AquanotFit508(MockDeviceConnection({"status.xml": ""}))
+        with self.assertRaises(ZControlDeviceConnection.ParseError):
+            device.update()
+
+    def test_status_without_response_raises_parse_error(self):
+        """Valid XML without a <response> element must raise ParseError."""
+        device = AquanotFit508(
+            MockDeviceConnection(
+                {"status.xml": "<?xml version='1.0'?><other></other>"}
+            )
+        )
+        with self.assertRaises(ZControlDeviceConnection.ParseError):
+            device.update()
 
 
 if __name__ == "__main__":
