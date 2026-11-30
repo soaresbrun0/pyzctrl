@@ -28,7 +28,7 @@ class ZControlDeviceConnection(Protocol):
                 message += f"; {message}"
             super().__init__(message)
 
-    class ConnectionTimeoutError(Exception):
+    class ConnectionTimeoutError(ConnectionError):
         """Raised when an attempt to connect to a device times out."""
 
         def __init__(self, url: str) -> None:
