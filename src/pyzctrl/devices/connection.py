@@ -38,7 +38,7 @@ class ZControlDeviceConnection(Protocol):
         """Raised when a device status response cannot be parsed."""
 
 
-class ZControlDeviceHTTPConnection(ZControlDeviceConnection):
+class ZControlDeviceHTTPConnection:
     """Defines an HTTP-based device connection."""
 
     base_url: str
@@ -67,8 +67,8 @@ class ZControlDeviceHTTPConnection(ZControlDeviceConnection):
 
         except Timeout as ex:
             _LOGGER.error("Timed out while fetching %s", url)
-            raise self.ConnectionTimeoutError(url) from ex
+            raise ZControlDeviceConnection.ConnectionTimeoutError(url) from ex
 
         except RequestException as ex:
             _LOGGER.error("Failed to fetch resource %s; %s", url, ex)
-            raise self.ConnectionError(url, str(ex)) from ex
+            raise ZControlDeviceConnection.ConnectionError(url, str(ex)) from ex

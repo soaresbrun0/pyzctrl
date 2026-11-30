@@ -37,9 +37,6 @@ class ZControlDevice:
     is_self_test_running: Optional[bool] = None
     """Whether or not the device is currently performing a self-test."""
 
-    def __init__(self, connection: ZControlDeviceConnection) -> None:
-        self.connection = connection
-
     def update(self) -> None:
         """Fetch ZControl® device status."""
         status = self.connection.fetch_resource("status.xml")
