@@ -48,7 +48,7 @@ class ZControlDeviceHTTPConnection(ZControlDeviceConnection):
     """The default timeout in seconds to use when connecting to the device."""
 
     def __init__(self, base_url: str, timeout: int = DEFAULT_TIMEOUT) -> None:
-        self.base_url = base_url
+        self.base_url = base_url if base_url.endswith("/") else base_url + "/"
         self.timeout = timeout
 
     def fetch_resource(self, path: str) -> str:
