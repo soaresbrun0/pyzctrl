@@ -34,6 +34,9 @@ class ZControlDeviceConnection(Protocol):
         def __init__(self, url: str) -> None:
             super().__init__(url, 'Connection timed out')
 
+    class ParseError(Exception):
+        """Raised when a device status response cannot be parsed."""
+
 
 class ZControlDeviceHTTPConnection(ZControlDeviceConnection):
     """Defines an HTTP-based device connection."""

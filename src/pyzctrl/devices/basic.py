@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import ClassVar, Optional
+from xml.parsers.expat import ExpatError
 
 import xmltodict
 
@@ -42,7 +43,18 @@ class ZControlDevice:
     def update(self) -> None:
         """Fetch ZControl® device status."""
         status = self.connection.fetch_resource("status.xml")
-        attrs = AttributeMap(xmltodict.parse(status).get("response"))
+        try:
+            parsed = xmltodict.parse(status)
+        except ExpatError as ex:
+            raise ZControlDeviceConnection.ParseError(
+                "Malformed status.xml response"
+            ) from ex
+        response = parsed.get("response") if isinstance(parsed, dict) else None
+        if not isinstance(response, dict):
+            raise ZControlDeviceConnection.ParseError(
+                "status.xml response has no <response> element"
+            )
+        attrs = AttributeMap(response)
         self._process_attrs(attrs)
 
     def _process_attrs(self, attrs: AttributeMap) -> None:
