@@ -61,6 +61,43 @@ class AquanotFit508Tests(unittest.TestCase):
         self.assertEqual(dc_pump.runtime, 78.8)
         self.assertEqual(dc_pump.airlock_detected, False)
 
+    def test_partial_status_reads_missing_fields_as_none(self):
+        """A status.xml with missing attributes must not crash update()."""
+        status = (
+            "<?xml version='1.0' encoding='utf-8'?>"
+            "<response><deviceid>test_device</deviceid>"
+            "<firm>1.40</firm></response>"
+        )
+        device = AquanotFit508(MockDeviceConnection({"status.xml": status}))
+        device.update()
+        self.assertEqual(device.device_id, "test_device")
+        self.assertEqual(device.firmware_version, "1.40")
+        self.assertIsNone(device.system_uptime)
+        self.assertIsNone(device.is_primary_power_missing)
+        backup_battery = device.batteries[
+            ZControlBatteryDevice.Battery.Type.BACKUP
+        ]
+        self.assertIsNone(backup_battery.voltage)
+        self.assertIsNone(backup_battery.is_low)
+        operational_float = device.floats[
+            ZControlFloatDevice.Float.Type.OPERATIONAL
+        ]
+        self.assertIsNone(operational_float.is_active)
+        self.assertIsNone(operational_float.activation_count)
+        dc_pump = device.pumps[ZControlPumpDevice.Pump.Type.DC]
+        self.assertIsNone(dc_pump.current)
+        self.assertIsNone(dc_pump.is_running)
+
+    def test_unknown_fields_are_ignored(self):
+        """Unknown attributes in status.xml must not break update()."""
+        status = read_file("valid_status.xml").replace(
+            "</response>", "<somethingnew>42</somethingnew></response>"
+        )
+        device = AquanotFit508(MockDeviceConnection({"status.xml": status}))
+        device.update()
+        self.assertEqual(device.device_id, "test_device")
+        self.assertEqual(device.firmware_version, "1.40")
+
 
 if __name__ == "__main__":
     unittest.main()
