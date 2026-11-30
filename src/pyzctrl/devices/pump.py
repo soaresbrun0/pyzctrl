@@ -44,5 +44,5 @@ class ZControlPumpDevice(ZControlDevice):
         has_no_current: Optional[bool] = None
         """Whether or not the pump has a no-current fault."""
 
-    pumps: dict[Pump.Type: Pump] = None
+    pumps: dict[Pump.Type, Pump] = None
     """The device's pumps by type."""

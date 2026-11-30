@@ -40,7 +40,7 @@ class ZControlBatteryDevice(ZControlDevice):
         is_polarity_reversed: Optional[bool] = None
         """Whether or not the battery polarity is reversed."""
 
-    batteries: dict[Battery.Type: Battery] = None
+    batteries: dict[Battery.Type, Battery] = None
     """The device's batteries by type."""
 
     is_primary_power_missing: Optional[bool] = None

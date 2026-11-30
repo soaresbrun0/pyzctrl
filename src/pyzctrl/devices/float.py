@@ -36,5 +36,5 @@ class ZControlFloatDevice(ZControlDevice):
         never_present: Optional[bool] = None
         """Whether or not the float was never present."""
 
-    floats: dict[Float.Type: Float] = None
+    floats: dict[Float.Type, Float] = None
     """The device's floats by type."""
