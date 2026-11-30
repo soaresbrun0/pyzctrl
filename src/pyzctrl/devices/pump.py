@@ -32,5 +32,17 @@ class ZControlPumpDevice(ZControlDevice):
         airlock_detected: Optional[bool] = None
         """Whether or not the pump has detected an airlock."""
 
+        has_low_current: Optional[bool] = None
+        """Whether or not the pump has a low-current fault."""
+
+        has_cycled: Optional[bool] = None
+        """Whether or not the pump has cycled."""
+
+        has_locked_rotor_current: Optional[bool] = None
+        """Whether or not the pump has a locked-rotor-current fault."""
+
+        has_no_current: Optional[bool] = None
+        """Whether or not the pump has a no-current fault."""
+
     pumps: dict[Pump.Type: Pump] = None
     """The device's pumps by type."""
